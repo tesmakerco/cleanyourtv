@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="focus_row" type="id" />
+    <!-- A Seerr title page keeps its Trailer button here, for the remote's Play key. -->
+    <item name="trailerButton" type="id" />
+    <!-- Set once a view's padding has grown by the glass pill's halo (Glass). -->
+    <item name="glassPadded" type="id" />
+</resources>

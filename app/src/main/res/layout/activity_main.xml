@@ -1,0 +1,686 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FF000000">
+
+    <ImageView
+        android:id="@+id/libraryBackdrop"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:visibility="gone"
+        android:importantForAccessibility="no" />
+
+    <!-- The layered scene's sky (home_scene layers): behind the clock. Gone otherwise. -->
+    <com.gathin.tvhome.SceneSky
+        android:id="@+id/sceneSky"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+
+    <View
+        android:id="@+id/libraryShade"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/library_shade"
+        android:visibility="gone"
+        android:importantForAccessibility="no" />
+
+    <!-- Home's scenery (HomeScene): the big glass clock over the scene, then rain or snow. Gone with Plex art. -->
+    <com.gathin.tvhome.GlassClock
+        android:id="@+id/sceneClock"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+
+    <!-- The layered scene's mountains, wheat and weather: over the clock, so the clock stands behind the mountains. -->
+    <com.gathin.tvhome.SceneFront
+        android:id="@+id/sceneFront"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+
+    <com.gathin.tvhome.WeatherFx
+        android:id="@+id/weatherFx"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+
+    <!-- Extra dim over the wallpaper, off at the top of Home (TopTabs.dim). -->
+    <View
+        android:id="@+id/pageDim"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:alpha="0"
+        android:background="#FF000000"
+        android:importantForAccessibility="no" />
+
+    <!-- Discover's spotlight (DiscoverSpotlight): the focused title's backdrop behind the rows, shaded. -->
+    <FrameLayout
+        android:id="@+id/discoverSpot"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:alpha="0"
+        android:visibility="gone"
+        android:importantForAccessibility="no">
+
+        <ImageView
+            android:id="@+id/discoverSpotImage"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/spot_shade_side" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/spot_shade_floor" />
+    </FrameLayout>
+
+    <!-- Ambient glow in the colour of the focused dock app. -->
+    <View
+        android:id="@+id/ambient"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:alpha="0" />
+
+    <!-- Race-weekend panel (a theme's race_calendar, see RaceWeekend): in the free space under the clock,
+         shown only from shortly before a weekend's first session until the race is over. Updated once a
+         minute with the clock, never animated. -->
+    <LinearLayout
+        android:id="@+id/racePanel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|left"
+        android:layout_marginStart="60dp"
+        android:layout_marginTop="158dp"
+        android:orientation="vertical"
+        android:focusable="false"
+        android:importantForAccessibility="no"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <!-- A short kerb-red bar, the panel's one accent. -->
+            <View
+                android:layout_width="3dp"
+                android:layout_height="13dp"
+                android:layout_marginEnd="10dp"
+                android:background="@drawable/race_bar" />
+
+            <TextView
+                android:id="@+id/raceKicker"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:singleLine="true"
+                android:textColor="#B3FFFFFF"
+                android:textSize="12sp"
+                android:fontFamily="@string/font_medium"
+                android:letterSpacing="0.22"
+                android:textAllCaps="true" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/raceHeadline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:singleLine="true"
+            android:textColor="#FFFFFFFF"
+            android:textSize="34sp"
+            android:fontFamily="@string/font_light"
+            android:letterSpacing="-0.01"
+            android:includeFontPadding="false" />
+
+        <TextView
+            android:id="@+id/raceSessions"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:singleLine="true"
+            android:textColor="#99FFFFFF"
+            android:textSize="12sp"
+            android:fontFamily="@string/font_medium"
+            android:letterSpacing="0.12" />
+    </LinearLayout>
+
+    <!-- Top shelf: the focused dock app's name, positioned above the dock in code. -->
+    <LinearLayout
+        android:id="@+id/hero"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="36dp"
+        android:orientation="vertical"
+        android:alpha="0">
+
+        <TextView
+            android:id="@+id/heroName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#FFFFFFFF"
+            android:textSize="48sp"
+            android:fontFamily="@string/font_light"
+            android:letterSpacing="-0.02"
+            android:includeFontPadding="false"
+            android:singleLine="true" />
+    </LinearLayout>
+
+    <!-- Discover (DiscoverPage): the focused title and the poster rows, out to both screen edges. -->
+    <FrameLayout
+        android:id="@+id/discoverStage"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:descendantFocusability="afterDescendants"
+        android:visibility="gone" />
+
+    <!-- Pages fill this frame. The clock and tabs sit on top of the first screen.
+         Scrolling any page, including Home, slides them off so the page can fill the screen. -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:paddingStart="28dp"
+        android:paddingEnd="40dp"
+        android:paddingTop="12dp"
+        android:clipChildren="true"
+        android:clipToPadding="false">
+
+        <!-- No clipping down to the pills: with advanced effects a focused pill scales up past its row. -->
+        <LinearLayout
+            android:id="@+id/chrome"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:elevation="4dp"
+            android:orientation="vertical"
+            android:outlineProvider="none">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipChildren="false"
+            android:clipToPadding="false">
+
+            <LinearLayout
+                android:id="@+id/leftBlock"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_alignParentStart="true"
+                android:layout_toStartOf="@+id/topButtons"
+                android:layout_marginEnd="16dp"
+                android:orientation="vertical">
+
+                <!-- The header texts use gravity left, not start: the launcher lays out left to right
+                     (no supportsRtl), and with start a right-to-left script such as Arabic would move to the
+                     right edge of these full-width lines instead of staying under the clock. -->
+                <TextView
+                    android:id="@+id/greeting"
+                    android:gravity="left"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:singleLine="true"
+                    android:ellipsize="end"
+                    android:layout_marginStart="4dp"
+                    android:textColor="#8CFFFFFF"
+                    android:textSize="12sp"
+                    android:fontFamily="@string/font_medium"
+                    android:letterSpacing="0.22"
+                    android:textAllCaps="true" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:baselineAligned="true">
+
+                    <TextClock
+                        android:id="@+id/clock"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:format12Hour="h:mm"
+                        android:format24Hour="HH:mm"
+                        android:textColor="#FFFFFFFF"
+                        android:textSize="42sp"
+                        android:fontFamily="@string/font_light"
+                        android:letterSpacing="-0.04"
+                        android:includeFontPadding="false" />
+
+                    <TextClock
+                        android:id="@+id/ampm"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:layout_gravity="bottom"
+                        android:layout_marginBottom="8dp"
+                        android:format12Hour="a"
+                        android:format24Hour=""
+                        android:textColor="#B3FFFFFF"
+                        android:textSize="15sp"
+                        android:fontFamily="@string/font_medium"
+                        android:letterSpacing="0.08"
+                        android:textAllCaps="true" />
+
+                    <View
+                        android:id="@+id/clockDivider"
+                        android:layout_width="1dp"
+                        android:layout_height="26dp"
+                        android:layout_gravity="bottom"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginEnd="16dp"
+                        android:layout_marginBottom="8dp"
+                        android:background="#33FFFFFF" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="bottom"
+                        android:layout_marginBottom="9dp"
+                        android:orientation="vertical">
+
+                        <TextClock
+                            android:id="@+id/date"
+                            android:gravity="left"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:singleLine="@bool/date_single_line"
+                            android:maxLines="2"
+                            android:lineSpacingExtra="6dp"
+                            android:ellipsize="end"
+                            android:format12Hour="@string/date_format_home"
+                            android:format24Hour="@string/date_format_home"
+                            android:textColor="#A6FFFFFF"
+                            android:textSize="14sp"
+                            android:fontFamily="@string/font_regular"
+                            android:letterSpacing="0.14"
+                            android:textAllCaps="true" />
+                    </LinearLayout>
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/topButtons"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:layout_alignBottom="@id/leftBlock"
+                android:layout_marginBottom="6dp"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/btnInputs"
+                    style="@style/HomePill"
+                    android:text="@string/inputs"
+                    android:drawableStart="@drawable/ic_input"
+                    android:nextFocusDown="@+id/grid" />
+
+                <TextView
+                    android:id="@+id/btnWifi"
+                    style="@style/HomePill"
+                    android:maxWidth="180dp"
+                    android:singleLine="true"
+                    android:ellipsize="end"
+                    android:text="@string/wifi"
+                    android:drawableStart="@drawable/ic_wifi"
+                    android:nextFocusDown="@+id/grid" />
+
+                <TextView
+                    android:id="@+id/btnVpn"
+                    style="@style/HomePill"
+                    android:visibility="gone"
+                    android:singleLine="true"
+                    android:text="@string/vpn"
+                    android:nextFocusDown="@+id/grid" />
+
+                <TextView
+                    android:id="@+id/btnReorder"
+                    style="@style/HomePillIcon"
+                    android:contentDescription="@string/reorder"
+                    android:drawableStart="@drawable/ic_swap_vert"
+                    android:nextFocusDown="@+id/grid" />
+
+                <TextView
+                    android:id="@+id/btnLibraryTop"
+                    style="@style/HomePillIcon"
+                    android:visibility="gone"
+                    android:contentDescription="@string/app_library"
+                    android:drawableStart="@drawable/ic_apps_pill"
+                    android:nextFocusDown="@+id/grid" />
+
+                <TextView
+                    android:id="@+id/btnSettings"
+                    style="@style/HomePill"
+                    android:text="@string/settings"
+                    android:drawableStart="@drawable/ic_settings"
+                    android:nextFocusDown="@+id/grid" />
+            </LinearLayout>
+        </RelativeLayout>
+
+        <!-- With scenery this row moves up beside the buttons above (HomeScene.onPage), so the header is one row. -->
+        <FrameLayout
+            android:id="@+id/tabRow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:clipChildren="false"
+            android:clipToPadding="false">
+
+        <LinearLayout
+            android:id="@+id/topTabs"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tabWatch"
+                style="@style/HomePill"
+                android:layout_marginStart="0dp"
+                android:nextFocusUp="@+id/btnSettings"
+                android:nextFocusRight="@+id/tabSearch"
+                android:nextFocusDown="@+id/continueDeck"
+                android:text="@string/tab_watch" />
+
+            <TextView
+                android:id="@+id/tabSearch"
+                style="@style/HomePill"
+                android:nextFocusUp="@+id/btnSettings"
+                android:nextFocusLeft="@+id/tabWatch"
+                android:nextFocusRight="@+id/tabHouse"
+                android:nextFocusDown="@+id/continueDeck"
+                android:text="@string/tab_search" />
+
+            <TextView
+                android:id="@+id/tabHouse"
+                style="@style/HomePill"
+                android:nextFocusUp="@+id/btnSettings"
+                android:nextFocusLeft="@+id/tabSearch"
+                android:nextFocusDown="@+id/houseUrl"
+                android:text="@string/tab_house" />
+        </LinearLayout>
+
+            <!-- Discover and Lights: the time, date and weather, between the tabs and the buttons. Centred on the
+                 screen, not on the padded frame. HomeScene.fitLine drops what does not fit. -->
+            <TextClock
+                android:id="@+id/pageClock"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginStart="12dp"
+                android:fontFamily="@string/font_regular"
+                android:textColor="#F2FFFFFF"
+                android:textSize="15sp"
+                android:visibility="invisible" />
+        </FrameLayout>
+        </LinearLayout>
+
+        <!-- Full-screen page slot. Each page keeps the header gap inside its scroll, so the gap leaves with the header. -->
+        <FrameLayout
+            android:id="@+id/pages"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <!-- First page is the app row, pinned to the bottom of this viewport. Shelves sit
+                 under it and come on screen when Down leaves an app. The scroll view itself is
+                 not a focus stop. -->
+            <com.gathin.tvhome.SoftScroll
+                android:id="@+id/watchScroll"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:descendantFocusability="afterDescendants"
+                android:fillViewport="true"
+                android:focusable="false"
+                android:focusableInTouchMode="false"
+                android:overScrollMode="never"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/watchColumn"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:descendantFocusability="afterDescendants"
+                    android:focusable="false"
+                    android:orientation="vertical">
+
+                    <View
+                        android:id="@+id/watchTopGap"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:focusable="false"
+                        android:importantForAccessibility="no" />
+
+                    <com.gathin.tvhome.ContinueDeck
+                        android:id="@+id/continueDeck"
+                        android:layout_width="match_parent"
+                        android:layout_height="212dp"
+                        android:layout_marginStart="28dp"
+                        android:layout_marginTop="4dp"
+                        android:layout_marginBottom="4dp"
+                        android:nextFocusUp="@+id/tabWatch"
+                        android:visibility="gone" />
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/grid"
+                        android:layout_width="match_parent"
+                        android:layout_height="220dp"
+                        android:paddingTop="10dp"
+                        android:paddingBottom="40dp"
+                        android:paddingStart="10dp"
+                        android:paddingEnd="10dp"
+                        android:clipToPadding="false"
+                        android:clipChildren="false"
+                        android:overScrollMode="never"
+                        android:scrollbars="none"
+                        android:descendantFocusability="afterDescendants"
+                        android:focusable="false" />
+
+                    <LinearLayout
+                        android:id="@+id/seerrShelves"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:descendantFocusability="afterDescendants"
+                        android:focusable="false"
+                        android:orientation="vertical"
+                        android:paddingStart="10dp"
+                        android:paddingEnd="10dp"
+                        android:paddingBottom="36dp" />
+                </LinearLayout>
+            </com.gathin.tvhome.SoftScroll>
+
+            <LinearLayout
+                android:id="@+id/pageHouse"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipChildren="false"
+                android:orientation="vertical"
+                android:paddingStart="4dp"
+                android:paddingTop="0dp"
+                android:paddingEnd="4dp"
+                android:paddingBottom="8dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/houseBody"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@string/font_light"
+                    android:text="@string/house_not_configured"
+                    android:textColor="#B3FFFFFF"
+                    android:textSize="20sp" />
+
+                <EditText
+                    android:id="@+id/houseUrl"
+                    android:layout_width="640dp"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/tv_field_bg"
+                    android:fontFamily="@string/font_regular"
+                    android:hint="@string/house_url_hint"
+                    android:imeOptions="actionNext"
+                    android:importantForAutofill="no"
+                    android:inputType="textUri"
+                    android:nextFocusUp="@id/tabHouse"
+                    android:nextFocusDown="@id/houseToken"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:singleLine="true"
+                    android:textColor="#FFFFFFFF"
+                    android:textColorHint="#66FFFFFF"
+                    android:textSize="16sp" />
+
+                <EditText
+                    android:id="@+id/houseToken"
+                    android:layout_width="640dp"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/tv_field_bg"
+                    android:fontFamily="@string/font_regular"
+                    android:hint="@string/house_token_hint"
+                    android:imeOptions="actionDone"
+                    android:importantForAutofill="no"
+                    android:inputType="textPassword"
+                    android:nextFocusUp="@id/houseUrl"
+                    android:nextFocusDown="@id/houseSave"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:singleLine="true"
+                    android:textColor="#FFFFFFFF"
+                    android:textColorHint="#66FFFFFF"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:id="@+id/houseSave"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="14dp"
+                    android:background="@drawable/tv_field_bg"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:fontFamily="@string/font_regular"
+                    android:gravity="center"
+                    android:minWidth="120dp"
+                    android:nextFocusUp="@id/houseToken"
+                    android:paddingStart="22dp"
+                    android:paddingEnd="22dp"
+                    android:text="@string/house_save"
+                    android:textColor="#FFFFFFFF"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:id="@+id/houseNotice"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="@string/font_regular"
+                    android:textColor="#80FFFFFF"
+                    android:textSize="14sp"
+                    android:visibility="gone" />
+
+                <!-- The house, the picked room's controls and the scenes: built in LightsPage. -->
+                <FrameLayout
+                    android:id="@+id/houseStage"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:clipChildren="false" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/pageSearch"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:id="@+id/searchSetup"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingStart="10dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/seerrIntro"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@string/font_light"
+                        android:text="@string/seerr_need"
+                        android:textColor="#B3FFFFFF"
+                        android:textSize="22sp" />
+
+                    <EditText
+                        android:id="@+id/seerrUrl"
+                        android:layout_width="640dp"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="18dp"
+                        android:background="@drawable/tv_field_bg"
+                        android:fontFamily="@string/font_regular"
+                        android:hint="@string/seerr_url_hint"
+                        android:imeOptions="actionNext"
+                        android:importantForAutofill="no"
+                        android:inputType="textUri"
+                        android:nextFocusUp="@id/tabSearch"
+                        android:nextFocusDown="@id/seerrKey"
+                        android:paddingStart="16dp"
+                        android:paddingEnd="16dp"
+                        android:singleLine="true"
+                        android:textColor="#FFFFFFFF"
+                        android:textColorHint="#66FFFFFF"
+                        android:textSize="16sp" />
+
+                    <EditText
+                        android:id="@+id/seerrKey"
+                        android:layout_width="640dp"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="12dp"
+                        android:background="@drawable/tv_field_bg"
+                        android:fontFamily="@string/font_regular"
+                        android:hint="@string/seerr_key_hint"
+                        android:imeOptions="actionDone"
+                        android:importantForAutofill="no"
+                        android:inputType="textPassword"
+                        android:nextFocusUp="@id/seerrUrl"
+                        android:paddingStart="16dp"
+                        android:paddingEnd="16dp"
+                        android:singleLine="true"
+                        android:textColor="#FFFFFFFF"
+                        android:textColorHint="#66FFFFFF"
+                        android:textSize="16sp" />
+
+                    <TextView
+                        android:id="@+id/seerrSetupNotice"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:fontFamily="@string/font_regular"
+                        android:textColor="#80FFFFFF"
+                        android:textSize="14sp" />
+                </LinearLayout>
+            </LinearLayout>
+        </FrameLayout>
+    </FrameLayout>
+
+    <!-- The single floating glass highlight that springs between tiles. -->
+    <com.gathin.tvhome.GlassView
+        android:id="@+id/glass"
+        android:layout_width="10dp"
+        android:layout_height="10dp"
+        android:alpha="0"
+        android:importantForAccessibility="no" />
+
+</FrameLayout>

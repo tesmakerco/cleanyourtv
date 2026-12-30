@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- House is the only client. It loads one saved Home Assistant URL, which may be http on a
+     tailnet address. Hostname dashboards stay https. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

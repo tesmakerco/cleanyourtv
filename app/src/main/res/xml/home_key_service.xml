@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Key filtering does not need event types. HomeKeyService adds typeWindowStateChanged at
+     runtime for the front activity's package: stock home, power-on, and a paused player.
+     It does not ask for window content. -->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagRequestFilterKeyEvents"
+    android:canRequestFilterKeyEvents="true"
+    android:description="@string/home_key_description" />

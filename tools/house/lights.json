@@ -1,0 +1,14 @@
+{
+ "camera": {"from": [35, -1330, 1380], "to": [-37, -20, 0]},
+ "samples": 200,
+ "lights": [
+  {"key": "living_room", "name": "Living room", "room": "living_room", "kind": "ceiling"},
+  {"key": "kitchen", "name": "Kitchen", "room": "kitchen", "kind": "ceiling"},
+  {"key": "dining", "name": "Dining", "room": "dining", "kind": "ceiling"},
+  {"key": "bedroom", "name": "Bedroom", "room": "bedroom", "kind": "ceiling"},
+  {"key": "office", "name": "Office", "room": "office", "kind": "ceiling"},
+  {"key": "bathroom", "name": "Bathroom", "room": "bathroom", "kind": "ceiling"},
+  {"key": "laundry", "name": "Laundry room", "room": "laundry", "kind": "floor_lamp", "at": [212, -66]},
+  {"key": "porch", "name": "Porch", "kind": "porch", "deck": [[50, -215], [133, -176]], "at": [78, -179]}
+ ]
+}

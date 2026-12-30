@@ -1,0 +1,8 @@
+Home's layered scene (SceneSky, SceneFront)
+
+The mountains, the three grounds (bare, dusted, snow), the two cloud decks, the cloud sprites and the lightning
+bolts were cut on 2026-12-18 from pictures generated with Gemini (Nano Banana) for this launcher: stylized views of
+mountains and wheat fields, not photographs of a real spot.
+
+The sky's colour, the sun's glow, the stars, the moon, the wheat stalks and heads, the rain, the snow and the fog
+are drawn by the launcher and have no picture.
