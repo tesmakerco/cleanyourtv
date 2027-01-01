@@ -138,7 +138,7 @@
     <string name="house_all_off">All off</string>
     <string name="house_auto">Auto</string>
     <string name="house_auto_on">Auto is on</string>
-    <string name="house_follows_sun">Auto, follows the sun</string>
+    <string name="house_follows_sun">Auto</string>
     <string name="house_by_hand">set by hand</string>
     <string name="house_no_light">No light found</string>
     <string name="house_brightness">Brightness</string>

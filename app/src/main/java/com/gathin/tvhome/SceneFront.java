@@ -23,8 +23,8 @@ import java.util.concurrent.Executors;
  * Mountains, the hills and the wheat field (bare, dusted with snow, or covered), wheat stalks that lean and sway
  * with the wind, fog, rain from a sprinkle to a downpour, snow from light to heavy, and a rare flash of lightning.
  *
- * The wind shows in the wheat. Each stalk bends on its own from its root, with a head that nods, and gusts
- * travel across the field as waves; the picture of the field is never warped. Wind also slants the rain, carries the
+ * The wind shows in the wheat. Each stalk bends from its root by itself, with a head that nods, and gusts travel
+ * across the field as waves; the picture of the field is never warped. Wind also slants the rain, carries the
  * snow sideways and moves the clouds (SceneSky).
  *
  * Everything comes from one SceneState, so any light goes with any sky and any weather.
@@ -196,6 +196,7 @@ public final class SceneFront extends View {
 
     @Override
     protected void onSizeChanged(int w, int h, int ow, int oh) {
+        if (w == 0 || h == 0) return;
         s = w / REF_W;
         float k = h / REF_H;
         wheat = new WheatField(w, h);

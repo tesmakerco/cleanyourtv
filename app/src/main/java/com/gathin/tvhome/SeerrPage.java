@@ -54,6 +54,7 @@ final class SeerrPage {
         }
         String secret = key.getText().toString().trim();
         if (secret.isEmpty()) return;
+        LightsPage.hideIme(key);
         checking = true;
         if (notice != null) notice.setText(R.string.seerr_checking);
         SeerrClient.connect(activity, url.getText().toString(), secret, error -> {

@@ -348,6 +348,8 @@ final class LightsPage {
         token.setText("");
         showNotice(activity, R.string.house_url_saved);
         showSetup(activity, false);
+        // The form that had focus is gone: the house takes it, not whichever button is nearest.
+        FocusRows.focus(focusTarget(activity));
         refresh(activity);
     }
 
@@ -542,18 +544,12 @@ final class LightsPage {
         if (bulb == null || !BOOLEAN.matcher(bulb.autoId).matches() || !ENTITY.matcher(bulb.id).matches()) return;
         dropLevel(bulb);
         bulb.auto = true;
-        bulb.on = true;
-        if (bulb.pct <= 0) bulb.pct = bulb.last > 0 ? bulb.last : 80;
         bulb.unavailable = false;
         paint();
         try {
-            // The sun script skips a light whose Auto switch is off, and only_on
-            // would leave an off light off. Turn Auto on first, then apply with
-            // only_on false so this light comes on at the current sun level.
+            // Auto is the person's own switch: what it does is up to the automations behind it.
             JSONObject enable = new JSONObject().put("entity_id", bulb.autoId);
-            JSONObject apply = new JSONObject().put("only_on", false).put("include_bedroom_office", true).put("only_lights", bulb.id);
-            send(activity, new Step("input_boolean", "turn_on", enable.toString()),
-                    new Step("script", "apply_interior_lighting", apply.toString()));
+            send(activity, new Step("input_boolean", "turn_on", enable.toString()));
         } catch (Exception ignored) {
         }
     }
@@ -1007,7 +1003,7 @@ final class LightsPage {
         if (imm != null) imm.showSoftInput(view, InputMethodManager.SHOW_IMPLICIT);
     }
 
-    private static void hideIme(View view) {
+    static void hideIme(View view) {
         InputMethodManager imm = (InputMethodManager) view.getContext().getSystemService(Activity.INPUT_METHOD_SERVICE);
         if (imm != null) imm.hideSoftInputFromWindow(view.getWindowToken(), 0);
     }

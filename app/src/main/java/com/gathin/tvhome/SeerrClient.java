@@ -514,7 +514,7 @@ final class SeerrClient {
                     Hit hit = hit(item);
                     if (hit != null) hits.add(hit);
                     else if ("person".equals(item.optString("mediaType", "")) && people.size() < 10) {
-                        String name = item.optString("name", "").trim();
+                        String name = clean(item, "name");
                         if (item.optInt("id", 0) <= 0 || name.isEmpty() || name.length() > 48) continue;
                         people.add(new Person(item.optInt("id", 0), name, clean(item, "knownForDepartment"),
                                 imagePath(item.optString("profilePath", ""))));
@@ -693,7 +693,7 @@ final class SeerrClient {
             try {
                 if (id > 0) {
                     JSONObject item = new JSONObject(call(activity, "GET", "/api/v1/person/" + id, null));
-                    page.name = item.optString("name", "").trim();
+                    page.name = clean(item, "name");
                     String bio = clean(item, "biography").replace('\n', ' ').trim();
                     if (bio.length() > 2400) bio = bio.substring(0, 2400).trim() + "\u2026";
                     page.bio = bio;
@@ -910,7 +910,7 @@ final class SeerrClient {
             for (int i = 0; i < genres.length() && media.tags.size() < 6; i++) {
                 JSONObject genre = genres.optJSONObject(i);
                 if (genre == null) continue;
-                String name = genre.optString("name", "").trim();
+                String name = clean(genre, "name");
                 int id = genre.optInt("id", 0);
                 if (id > 0 && !name.isEmpty() && name.length() <= 24) media.tags.add(new Tag("genre", id, name));
             }
@@ -920,7 +920,7 @@ final class SeerrClient {
             for (int i = 0; i < keywords.length() && media.tags.size() < 8; i++) {
                 JSONObject word = keywords.optJSONObject(i);
                 if (word == null) continue;
-                String name = word.optString("name", "").trim();
+                String name = clean(word, "name");
                 int id = word.optInt("id", 0);
                 if (id > 0 && !name.isEmpty() && name.length() <= 24 && !hasTag(media.tags, "keyword", id)) {
                     media.tags.add(new Tag("keyword", id, name));
@@ -933,9 +933,9 @@ final class SeerrClient {
             for (int i = 0; i < cast.length() && media.cast.size() < 20; i++) {
                 JSONObject person = cast.optJSONObject(i);
                 if (person == null) continue;
-                String name = person.optString("name", "").trim();
+                String name = clean(person, "name");
                 if (name.isEmpty() || name.length() > 40) continue;
-                String role = person.optString("character", "").trim();
+                String role = clean(person, "character");
                 if (role.length() > 40) role = role.substring(0, 40);
                 media.cast.add(new Person(person.optInt("id", 0), name, role, imagePath(person.optString("profilePath", ""))));
             }
@@ -1654,7 +1654,7 @@ final class SeerrClient {
                 JSONObject profile = profiles.optJSONObject(i);
                 if (profile == null) continue;
                 int id = profile.optInt("id", 0);
-                String name = profile.optString("name", "").trim();
+                String name = clean(profile, "name");
                 if (id <= 0 || name.isEmpty() || name.length() > 32) continue;
                 Profile made = new Profile(serverId, id, name, root, ultra);
                 if (id == activeId) media.profiles.add(0, made);
@@ -1922,7 +1922,7 @@ final class SeerrClient {
             JSONObject item = results.optJSONObject(i);
             if (item == null) continue;
             int id = item.optInt("id", 0);
-            String name = item.optString("name", "").trim();
+            String name = clean(item, "name");
             if (id <= 0 || name.isEmpty() || name.length() > 40) continue;
             String backdrop = "";
             JSONArray backs = item.optJSONArray("backdrops");
@@ -1965,8 +1965,8 @@ final class SeerrClient {
     private static Hit detail(Activity activity, String type, int tmdbId, int status) throws Exception {
         String body = call(activity, "GET", "/api/v1/" + type + "/" + tmdbId, null);
         JSONObject item = new JSONObject(body);
-        String title = item.optString("title", "");
-        if (title.isEmpty()) title = item.optString("name", "");
+        String title = clean(item, "title");
+        if (title.isEmpty()) title = clean(item, "name");
         if (title.isEmpty()) return null;
         String date = item.optString("releaseDate", "");
         if (date.isEmpty()) date = item.optString("firstAirDate", "");
@@ -2013,8 +2013,8 @@ final class SeerrClient {
         if (!"movie".equals(type) && !"tv".equals(type)) return null;
         int id = item.optInt("id", 0);
         if (id <= 0) return null;
-        String title = item.optString("title", "");
-        if (title.isEmpty()) title = item.optString("name", "");
+        String title = clean(item, "title");
+        if (title.isEmpty()) title = clean(item, "name");
         if (title.isEmpty()) return null;
         String date = item.optString("releaseDate", "");
         if (date.isEmpty()) date = item.optString("firstAirDate", "");

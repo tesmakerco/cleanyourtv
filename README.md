@@ -66,7 +66,9 @@ be `https` with a name. Keys and tokens stay in the app's private storage on the
     laundry or porch.
   - The buttons under the house start `script.all_auto`, `script.movie`, `script.cozy`, `script.goodnight` and
     `script.night_light`. Make the ones you want.
-  - Auto on a light uses `input_boolean.<room>_light_auto`, if there is one.
+  - Auto on a light uses `input_boolean.<room>_light_auto`, if there is one. It only switches that on; what
+    happens then is up to your automations.
+  - All on and All off cover the living room, kitchen and dining lights, and leave the other rooms alone.
 - **Plex:** there is no screen for the token yet. With a debug build, put
   [your token](https://support.plex.tv/articles/204059436-finding-an-authentication-token-x-plex-token/) in a file
   `tv_plex.xml` on your computer:

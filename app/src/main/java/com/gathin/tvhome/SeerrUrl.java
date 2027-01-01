@@ -1,6 +1,7 @@
 package com.gathin.tvhome;
 
 import java.net.URI;
+import java.util.Locale;
 
 /** Seerr origin. http only for an address on the home network or a tailnet, with its port. https for any other name. */
 final class SeerrUrl {
@@ -32,7 +33,7 @@ final class SeerrUrl {
             return null;
         }
         try {
-            return new URI(scheme.toLowerCase(), null, host.toLowerCase(), port, null, null, null);
+            return new URI(scheme.toLowerCase(Locale.ROOT), null, host.toLowerCase(Locale.ROOT), port, null, null, null);
         } catch (Exception e) {
             return null;
         }
