@@ -4,9 +4,11 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.graphics.Bitmap;
+import android.graphics.Canvas;
 import android.graphics.BitmapFactory;
 import android.graphics.BitmapRegionDecoder;
 import android.graphics.LinearGradient;
+import android.graphics.Paint;
 import android.graphics.Rect;
 import android.graphics.Shader;
 import android.graphics.drawable.BitmapDrawable;
@@ -404,6 +406,7 @@ final class HomeScene {
             showLayers(activity, image, shade, clock);
             return;
         }
+        clock.setTopOnly(false);
         // The scenes are toned in their files (bright day and fog darker, so white text reads), so the cut-out over
         // the clock matches the photo exactly and no filter is needed.
         image.clearColorFilter();
@@ -458,8 +461,14 @@ final class HomeScene {
         image.setImageDrawable(null);
         image.setVisibility(View.GONE);
         if (shade != null) {
-            // Only under the top buttons, the tabs and the date; SceneFront shades the land towards the dock.
-            ShapeDrawable scrim = new ShapeDrawable(new RectShape());
+            // Only under the top buttons, the tabs and the date; SceneFront shades the land towards the dock. Only
+            // that part is drawn: a clear rest would still be blended over the whole screen in every frame.
+            ShapeDrawable scrim = new ShapeDrawable(new RectShape() {
+                @Override
+                public void draw(Canvas canvas, Paint paint) {
+                    canvas.drawRect(0, 0, getWidth(), getHeight() * 0.36f, paint);
+                }
+            });
             scrim.setShaderFactory(new ShapeDrawable.ShaderFactory() {
                 @Override
                 public Shader resize(int width, int height) {
@@ -472,6 +481,7 @@ final class HomeScene {
         }
         clock.animate().cancel();
         clock.setAlpha(1f);
+        clock.setTopOnly(true);
         clock.setScene(Scenery.LAYERS, null, null, 0);
         clock.setWeather(weatherText);
         WeatherFx fx = activity.findViewById(R.id.weatherFx);

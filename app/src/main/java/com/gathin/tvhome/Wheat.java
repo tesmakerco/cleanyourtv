@@ -1,6 +1,5 @@
 package com.gathin.tvhome;
 
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.RectF;
@@ -8,8 +7,8 @@ import android.graphics.RectF;
 import java.util.Random;
 
 /**
- * A head of wheat, drawn once into a small picture: two rows of kernels up a short spine, each with its awn (the
- * bristle). SceneFront puts one on every stalk and turns it with the stalk, so the wheat moves stalk by stalk.
+ * A head of wheat, drawn once for each size into a picture: two rows of kernels up a short spine, each with its awn (the
+ * bristle). WheatField puts one on every stalk and turns it with the stalk, so the wheat moves stalk by stalk.
  */
 final class Wheat {
     private Wheat() {}
@@ -18,9 +17,7 @@ final class Wheat {
      * A head w by h, its stem end at the bottom centre (6 above the edge) and its tip up. Each variant differs a
      * little in length, curve, colour and bristles.
      */
-    static Bitmap head(int w, int h, int variant) {
-        Bitmap out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(out);
+    static void head(Canvas canvas, int w, int h, int variant) {
         Random r = new Random(31 + variant * 7L);
         Paint body = new Paint(Paint.ANTI_ALIAS_FLAG);
         Paint awn = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -83,8 +80,6 @@ final class Wheat {
         oval.set(tipX - 4f * u, tipY - 9f * u, tipX + 4f * u, tipY + 6f * u);
         body.setColor(rgb(gold, 0.96f, 255));
         canvas.drawOval(oval, body);
-        out.setHasMipMap(true);
-        return out;
     }
 
     private static int rgb(int[] c, float k, int alpha) {

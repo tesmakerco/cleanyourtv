@@ -228,12 +228,6 @@ final class SceneState {
                 + Math.abs(wind - to.wind) + Math.abs(fog - to.fog) < 0.004f;
     }
 
-    /**
-     * The scene holds still this long after focus moves, so the frames of a button's focus animation are not shared
-     * with the wheat and the rain. Each new move starts the wait again.
-     */
-    static final long FOCUS_PAUSE_MS = 450;
-
     /** Lightning is rare: one flash, then at least a minute and up to three before the next. */
     static final long FLASH_GAP_MIN_MS = 60_000, FLASH_GAP_MAX_MS = 180_000;
     /** A flash is over in about a third of a second, a flicker included. */

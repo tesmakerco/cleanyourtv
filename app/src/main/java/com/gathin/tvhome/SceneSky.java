@@ -183,7 +183,7 @@ public final class SceneSky extends View {
 
     /**
      * The scene's next frame. SceneFront keeps the one clock for both layers, so the window is drawn once for the
-     * two of them and not once for each; when it holds still (focus is moving), so does the sky.
+     * two of them and not once for each.
      */
     void frame() {
         if (active && moving) invalidate();

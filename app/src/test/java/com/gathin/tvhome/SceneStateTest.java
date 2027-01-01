@@ -250,12 +250,6 @@ public class SceneStateTest {
         assertEquals(0xFF000000, SceneState.shaded(0xFFD09C48, 1f));
     }
 
-    @Test
-    public void theSceneHoldsStillBrieflyWhenFocusMoves() {
-        // Longer than a focus animation, short enough that the wheat is moving again before the next look at it.
-        assertTrue(SceneState.FOCUS_PAUSE_MS >= 300 && SceneState.FOCUS_PAUSE_MS <= 700);
-    }
-
     private static float luma(int c) {
         return 0.213f * ((c >> 16) & 0xFF) + 0.715f * ((c >> 8) & 0xFF) + 0.072f * (c & 0xFF);
     }

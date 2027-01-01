@@ -18,6 +18,8 @@ What's in it:
 
 Each part is optional. Without Plex, Seerr or Home Assistant the rest still works.
 
+It runs on Android 8 and up. The swaying wheat needs Android 10; on an older TV the field stays still.
+
 I've only used it on one TCL Google TV and an emulator. If something breaks, write to hello@tesmakerco.com.
 
 ## Build

@@ -58,6 +58,7 @@ public final class GlassClock extends View {
     private int tone = 0xD9FFFFFF;
     /** The scene's drift (HomeScene), so the glass and the cut-out stay lined up with the moving photo. */
     private float driftScale = 1f, driftX, driftY;
+    private boolean topOnly;
 
     public GlassClock(Context context) {
         this(context, null);
@@ -140,6 +141,25 @@ public final class GlassClock extends View {
     /** The minute changed. */
     void tick() {
         invalidate();
+    }
+
+    /**
+     * Over the layered scene only the top half holds the date and the digits. This view is as large as the screen
+     * and is kept as a picture, so without this the TV blends its empty half into every frame as well.
+     */
+    void setTopOnly(boolean on) {
+        topOnly = on;
+        clipToTop();
+    }
+
+    @Override
+    protected void onSizeChanged(int w, int h, int ow, int oh) {
+        super.onSizeChanged(w, h, ow, oh);
+        clipToTop();
+    }
+
+    private void clipToTop() {
+        setClipBounds(topOnly && getHeight() > 0 ? new Rect(0, 0, getWidth(), Math.round(getHeight() * 0.56f)) : null);
     }
 
     @Override
