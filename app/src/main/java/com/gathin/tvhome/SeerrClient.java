@@ -1029,7 +1029,7 @@ final class SeerrClient {
         boolean named = crew.led();
         for (int i = 0; listed != null && i < listed.length(); i++) {
             JSONObject person = listed.optJSONObject(i);
-            String job = person == null ? "" : person.optString("job", "");
+            String job = person == null ? "" : clean(person, "job");
             if (series && named && "Director".equals(job)) continue;
             addCrew(crew, person, job);
         }
@@ -1038,7 +1038,7 @@ final class SeerrClient {
 
     private static void addCrew(Crew crew, JSONObject person, String job) {
         if (person == null) return;
-        crew.add(person.optInt("id", 0), person.optString("name", ""), job, imagePath(person.optString("profilePath", "")));
+        crew.add(person.optInt("id", 0), clean(person, "name"), job, imagePath(person.optString("profilePath", "")));
     }
 
     /** The first YouTube trailer on the title, or a teaser when no trailer was sent. */
